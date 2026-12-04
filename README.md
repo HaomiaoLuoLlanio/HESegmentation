@@ -3,9 +3,18 @@
 
 ## Overview
 This project is for ECE Computer Vision, Fall 2026. 
+Our pipeline uses a fine-tuned the Cellpose3 and apply CLAHE on the images before Cellpose3 inference the segmentations.
+The project also evaluates the Cellpose3 on H&E images, with and without preprocessing or fine-tuning.
+
+| Method| Definition |
+|---|---|
+|baseline|The pretrained Cellpose3|
+|preprocessing + Cellpose3|Images are processed with an image-processing technique (e.g., CLAHE, global equalization, etc), before Cellpose3 inference|
+|Fine-tuned Cellpose3|Cellpose3 fine-tuned on a subset of H&E images|
+|Fine-tuned Cellpose3 + CLAHE|Fine-tuned Cellpose3, with CLAHE applied to enhances the contrast at inference|
 
 ## Requirements
-Developped with python 3.9 and macOS. Please setup the environment:
+Developed with Ppython 3.9 and macOS. Please set up the environment:
 ```bash
 conda create --name cellseg python=3.9.18
 conda activate cellseg
@@ -13,7 +22,7 @@ pip install -r requirements.txt
 ```
 
 ## Usage
-To use the repo, please follow the procedure:
+To reproduce the results, please follow the procedures:
 
 - Download CellBinDB and merge HE subsets with:
 ```bash
@@ -22,24 +31,24 @@ unzip -q CellBinDB.zip
 cp -R CellBinDB/10*Genomics_HE/. CellBinDB/HE/
 ```
 
-- Add a folder to save checkpoints
+- Create a folder to save checkpoints:
 ```bash
 mkdir checkpoints
 ```
 
-- Fine-tune (FT) the Cellpose3 model
+- Fine-tune (FT) the Cellpose3 model:
 ```bash
 python src/fine_tuning.py
 ```
 
-- Produce the evaluation
+- Produce the evaluation:
 ```bash
 mkdir predictions
 python src/evaluation.py
 ```
 
 ## Results
-After all steps, a figure should be produced similar to below:
+After these steps, you should get a figure similar to the one below:
 
 <p align="center">
   <img src="./performance_compare_boxplots_0.5.png" alt="main_result" width="40%">
@@ -48,8 +57,8 @@ After all steps, a figure should be produced similar to below:
 </p>
 
 ## Acknowledgements
-The evaluation code `cs-benchmark/src/eval/cell_eval_multi.py` for accuracy and PQ score is adapted from a [open-source project](https://github.com/STOmics/cs-benchmark). 
+The evaluation code `cs-benchmark/src/eval/cell_eval_multi.py` for accuracy and PQ score is adapted from an [open-source project](https://github.com/STOmics/cs-benchmark). 
 
-## Data mad models
+## Data mad Models
 - **CellBinDB**: https://doi.org/10.5281/zenodo.14312044
 - **Cellpose 3**: Cellpose3: one-click image restoration for improved cellular segmentation
