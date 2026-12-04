@@ -14,6 +14,13 @@ The project also evaluates the Cellpose3 on H&E images, with and without preproc
 |Fine-tuned Cellpose3 + CLAHE|Fine-tuned Cellpose3, with CLAHE applied to enhances the contrast at inference|
 
 ## Requirements
+
+Clone the branch:
+```bash
+git clone https://github.com/HaomiaoLuoLlanio/HESegmentation.git
+cd HESegmentation
+```
+
 Developed with Python 3.9 and macOS. Please set up the environment:
 ```bash
 conda create --name cellseg python=3.9.18
@@ -23,6 +30,7 @@ pip install -r requirements.txt
 
 ## Usage
 To reproduce the results, please follow the procedures:
+
 
 - Download CellBinDB and merge HE subsets with:
 ```bash
