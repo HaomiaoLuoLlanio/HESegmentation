@@ -14,7 +14,7 @@ The project also evaluates the Cellpose3 on H&E images, with and without preproc
 |Fine-tuned Cellpose3 + CLAHE|Fine-tuned Cellpose3, with CLAHE applied to enhances the contrast at inference|
 
 ## Requirements
-Developed with Ppython 3.9 and macOS. Please set up the environment:
+Developed with Python 3.9 and macOS. Please set up the environment:
 ```bash
 conda create --name cellseg python=3.9.18
 conda activate cellseg
