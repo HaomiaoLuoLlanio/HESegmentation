@@ -65,10 +65,6 @@ After these steps, you should get a figure similar to the one below:
 </p>
 
 
-## Data mad Models
-- **CellBinDB**: https://doi.org/10.5281/zenodo.14312044
-- **Cellpose 3**: Cellpose3: one-click image restoration for improved cellular segmentation
-
 ## Acknowledgements
 The evaluation code `cs-benchmark/src/eval/cell_eval_multi.py` for accuracy and PQ score is adapted from an [open-source project](https://github.com/STOmics/cs-benchmark). 
 
