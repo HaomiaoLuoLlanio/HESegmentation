@@ -64,9 +64,13 @@ After these steps, you should get a figure similar to the one below:
   <em>Figure 1: Benchmarking of preprocessing-based and FT-based methods</em>
 </p>
 
-## Acknowledgements
-The evaluation code `cs-benchmark/src/eval/cell_eval_multi.py` for accuracy and PQ score is adapted from an [open-source project](https://github.com/STOmics/cs-benchmark). 
 
 ## Data mad Models
 - **CellBinDB**: https://doi.org/10.5281/zenodo.14312044
 - **Cellpose 3**: Cellpose3: one-click image restoration for improved cellular segmentation
+
+## Acknowledgements
+The evaluation code `cs-benchmark/src/eval/cell_eval_multi.py` for accuracy and PQ score is adapted from an [open-source project](https://github.com/STOmics/cs-benchmark). 
+
+## Ethics and limitations
+Our work is intended for project use and has not been validated with clinical data. Missed cells, incorrect boundaries, and merged instances could lead to counting cells by mistake. Additionally, our FT model is used for segmenting H&E-stained images; the model is limited to generalizing the images stained differently. Before deployment, we would obtain the representative datasets for practical tasks and scenarios. The pipeline would be evaluated on the dataset to guide the practical usages.
